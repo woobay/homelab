@@ -63,3 +63,9 @@ spec:
         existingClaim: books-ingest
         globalMounts:
           - path: /cwa-book-ingest
+      downloads:
+        type: nfs
+        server: "192.168.20.5"
+        path: "/mnt/main/downloads"
+        globalMounts:
+          - path: /downloads
