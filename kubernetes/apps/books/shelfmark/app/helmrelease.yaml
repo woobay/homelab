@@ -1,0 +1,65 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: shelfmark
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      app:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        type: deployment
+        replicas: 1
+        pod:
+          # RWX volumes are shared with calibre-web-automated; co-locating is not required
+          securityContext:
+            fsGroup: 1000
+        containers:
+          app:
+            image:
+              repository: ghcr.io/calibrain/shelfmark
+              tag: latest
+              pullPolicy: IfNotPresent
+            env:
+              TZ: America/New_York
+              PUID: 1000
+              PGID: 1000
+              INGEST_DIR: /cwa-book-ingest
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+    service:
+      app:
+        controller: app
+        ports:
+          http:
+            port: 8084
+    route:
+      app:
+        hostnames:
+          - shelfmark.woo-ops.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+            sectionName: https
+    persistence:
+      config:
+        type: persistentVolumeClaim
+        storageClass: longhorn
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        globalMounts:
+          - path: /config
+      ingest:
+        type: persistentVolumeClaim
+        existingClaim: books-ingest
+        globalMounts:
+          - path: /cwa-book-ingest
