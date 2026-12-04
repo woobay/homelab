@@ -4,5 +4,6 @@ namespace: media
 resources:
   - ./jellyseer/ks.yaml
   - ./jellyfin/ks.yaml
+  - ./jellystat/ks.yaml
 components:
   - ../../components/namespace
