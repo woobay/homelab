@@ -41,5 +41,23 @@
       },
       minimumGroupSize: 2,
     },
+    {
+      description: "Talos sequential minor upgrades",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/siderolabs/talos"],
+      separateMajorMinor: true,
+      separateMultipleMinor: true,
+      separateMinorPatch: true,
+      automerge: false,
+    },
+    {
+      description: "Kubernetes sequential minor upgrades",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/siderolabs/kubelet"],
+      separateMajorMinor: true,
+      separateMultipleMinor: true,
+      separateMinorPatch: true,
+      automerge: false,
+    },
   ],
 }

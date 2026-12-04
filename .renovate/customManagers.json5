@@ -22,5 +22,15 @@
       matchStrings: ["oci://(?<depName>[^:]+):(?<currentValue>\\S+)"],
       datasourceTemplate: "docker",
     },
+    {
+      customType: "regex",
+      description: "Process Talos factory installer tags",
+      managerFilePatterns: ["/talos/talconfig\\.yaml$/"],
+      matchStrings: [
+        "factory\\.talos\\.dev/[^:\\s\"]+:(?<currentValue>v\\d+\\.\\d+\\.\\d+)",
+      ],
+      datasourceTemplate: "docker",
+      packageNameTemplate: "ghcr.io/siderolabs/talos",
+    },
   ],
 }

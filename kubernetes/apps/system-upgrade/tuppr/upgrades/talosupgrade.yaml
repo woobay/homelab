@@ -5,7 +5,8 @@ metadata:
   name: talos
 spec:
   talos:
-    version: ${TALOS_VERSION}
+    # renovate: datasource=docker depName=ghcr.io/siderolabs/talos
+    version: v1.11.5
   policy:
     debug: true
     placement: hard
