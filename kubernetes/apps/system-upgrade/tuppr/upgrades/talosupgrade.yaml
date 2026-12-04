@@ -11,9 +11,7 @@ spec:
     debug: true
     placement: hard
   drain:
-    deleteLocalData: true
-    ignoreDaemonSets: true
-    force: true
+    enabled: true
   healthChecks:
     - apiVersion: v1
       kind: Node
