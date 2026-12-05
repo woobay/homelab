@@ -1,0 +1,36 @@
+---
+apiVersion: volsync.backube/v1alpha1
+kind: KopiaMaintenance
+metadata:
+  name: primary
+  namespace: volsync-system
+spec:
+  enabled: true
+  moverVolumes:
+    - mountPath: repository-primary
+      volumeSource:
+        nfs:
+          server: 192.168.20.5
+          path: /mnt/main/backups/kopia
+  repository:
+    repository: kopia-primary-maintenance
+  trigger:
+    schedule: "15 3 * * *"
+---
+apiVersion: volsync.backube/v1alpha1
+kind: KopiaMaintenance
+metadata:
+  name: secondary
+  namespace: volsync-system
+spec:
+  enabled: true
+  moverVolumes:
+    - mountPath: repository-secondary
+      volumeSource:
+        nfs:
+          server: 192.168.20.5
+          path: /mnt/storage/backups/kopia
+  repository:
+    repository: kopia-secondary-maintenance
+  trigger:
+    schedule: "45 3 * * *"

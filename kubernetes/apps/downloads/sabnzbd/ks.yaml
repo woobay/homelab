@@ -4,8 +4,19 @@ kind: Kustomization
 metadata:
   name: sabnzbd
 spec:
+  components:
+    - ../../../../components/volsync
+  dependsOn:
+    - name: longhorn-config
+      namespace: longhorn-system
+    - name: volsync
+      namespace: volsync-system
   interval: 1h
   path: ./kubernetes/apps/downloads/sabnzbd/app
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   postBuild:
     substitute:
       APP: sabnzbd

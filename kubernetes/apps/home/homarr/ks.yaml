@@ -8,9 +8,13 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  components:
+    - ../../../../components/volsync
   dependsOn:
     - name: longhorn-config
       namespace: longhorn-system
+    - name: volsync
+      namespace: volsync-system
   decryption:
     provider: sops
     secretRef:
@@ -24,3 +28,7 @@ spec:
     namespace: flux-system
   targetNamespace: *namespace
   wait: false
+  postBuild:
+    substitute:
+      APP: *app
+      VOLSYNC_STORAGECLASS: longhorn-retain

@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - ./pvc.yaml
   - ./helmrelease.yaml
+  - ./replicationsource-library-primary.yaml
+  - ./replicationsource-library-secondary.yaml

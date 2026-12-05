@@ -6,3 +6,4 @@ resources:
   - ./shelfmark/ks.yaml
 components:
   - ../../components/namespace
+  - ../../components/sops

@@ -7,9 +7,13 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *appname
+  components:
+    - ../../../../components/volsync
   dependsOn:
     - name: longhorn-config
       namespace: longhorn-system
+    - name: volsync
+      namespace: volsync-system
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -25,3 +29,12 @@ spec:
     namespace: flux-system
   timeout: 5m
   targetNamespace: *namespace
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  postBuild:
+    substitute:
+      APP: *appname
+      VOLSYNC_CLAIM: data-jellystat-db-0
+      VOLSYNC_STORAGECLASS: longhorn-retain

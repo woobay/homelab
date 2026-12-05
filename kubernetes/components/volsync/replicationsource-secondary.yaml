@@ -1,0 +1,33 @@
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: ${APP}-secondary
+spec:
+  sourcePVC: ${VOLSYNC_CLAIM:=${APP}}
+  trigger:
+    schedule: "30 * * * *"
+  kopia:
+    accessModes:
+      - ${VOLSYNC_ACCESSMODES:=ReadWriteOnce}
+    cacheCapacity: ${VOLSYNC_CACHE_CAPACITY:=5Gi}
+    compression: zstd-fastest
+    copyMethod: Snapshot
+    moverSecurityContext:
+      runAsUser: ${VOLSYNC_PUID:=1000}
+      runAsGroup: ${VOLSYNC_PGID:=1000}
+      fsGroup: ${VOLSYNC_PGID:=1000}
+    moverVolumes:
+      - mountPath: repository-secondary
+        volumeSource:
+          nfs:
+            server: 192.168.20.5
+            path: /mnt/storage/backups/kopia
+    repository: ${APP}-kopia-secondary
+    retain:
+      hourly: 24
+      daily: 7
+      weekly: 4
+    storageClassName: ${VOLSYNC_STORAGECLASS:=longhorn}
+    username: ${VOLSYNC_USERNAME:=${APP}}
+    volumeSnapshotClassName: longhorn

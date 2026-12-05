@@ -1,0 +1,33 @@
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: ${APP}-library-primary
+spec:
+  sourcePVC: books-library
+  trigger:
+    schedule: "0 * * * *"
+  kopia:
+    accessModes:
+      - ReadWriteMany
+    cacheCapacity: 5Gi
+    compression: zstd-fastest
+    copyMethod: Snapshot
+    moverSecurityContext:
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+    moverVolumes:
+      - mountPath: repository-primary
+        volumeSource:
+          nfs:
+            server: 192.168.20.5
+            path: /mnt/main/backups/kopia
+    repository: ${APP}-kopia-primary
+    retain:
+      hourly: 24
+      daily: 7
+      weekly: 4
+    storageClassName: longhorn
+    username: ${APP}-library
+    volumeSnapshotClassName: longhorn
