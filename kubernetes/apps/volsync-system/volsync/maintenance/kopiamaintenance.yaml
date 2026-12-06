@@ -15,7 +15,7 @@ spec:
   repository:
     repository: kopia-primary-maintenance
   trigger:
-    schedule: "15 3 * * *"
+    schedule: "15 5 * * *"
 ---
 apiVersion: volsync.backube/v1alpha1
 kind: KopiaMaintenance
@@ -33,4 +33,4 @@ spec:
   repository:
     repository: kopia-secondary-maintenance
   trigger:
-    schedule: "45 3 * * *"
+    schedule: "45 5 * * *"

@@ -6,7 +6,7 @@ metadata:
 spec:
   sourcePVC: books-library
   trigger:
-    schedule: "30 * * * *"
+    schedule: "30 4 * * *"
   kopia:
     accessModes:
       - ReadWriteMany
@@ -25,9 +25,9 @@ spec:
             path: /mnt/storage/backups/kopia
     repository: ${APP}-kopia-secondary
     retain:
-      hourly: 24
-      daily: 7
-      weekly: 4
+      daily: 14
+      weekly: 8
+      monthly: 6
     storageClassName: longhorn
     username: ${APP}-library
     volumeSnapshotClassName: longhorn

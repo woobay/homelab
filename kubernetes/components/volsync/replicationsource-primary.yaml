@@ -6,7 +6,7 @@ metadata:
 spec:
   sourcePVC: ${VOLSYNC_CLAIM:=${APP}}
   trigger:
-    schedule: "0 * * * *"
+    schedule: "0 3 * * *"
   kopia:
     accessModes:
       - ${VOLSYNC_ACCESSMODES:=ReadWriteOnce}
@@ -25,9 +25,9 @@ spec:
             path: /mnt/main/backups/kopia
     repository: ${APP}-kopia-primary
     retain:
-      hourly: 24
-      daily: 7
-      weekly: 4
+      daily: 14
+      weekly: 8
+      monthly: 6
     storageClassName: ${VOLSYNC_STORAGECLASS:=longhorn}
     username: ${VOLSYNC_USERNAME:=${APP}}
     volumeSnapshotClassName: longhorn
