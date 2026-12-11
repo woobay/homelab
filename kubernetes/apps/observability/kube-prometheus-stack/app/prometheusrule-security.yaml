@@ -1,0 +1,32 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: security
+spec:
+  groups:
+    - name: security
+      rules:
+        - alert: TrivyCriticalVulnerability
+          expr: sum by (namespace, image_repository, image_tag) (trivy_image_vulnerabilities{severity="Critical"}) > 0
+          for: 15m
+          labels:
+            severity: critical
+            security: "true"
+          annotations:
+            summary: "Critical CVE in {{ $labels.namespace }}/{{ $labels.image_repository }}:{{ $labels.image_tag }}"
+        - alert: TetragonDown
+          expr: absent(up{job=~".*tetragon.*"} == 1)
+          for: 10m
+          labels:
+            severity: warning
+            security: "true"
+          annotations:
+            summary: Tetragon is not reporting metrics
+        - alert: TetragonKprobeEventInMedia
+          expr: sum by (namespace) (increase(tetragon_events_total{type="PROCESS_KPROBE", namespace="media"}[10m])) > 0
+          labels:
+            severity: warning
+            security: "true"
+          annotations:
+            summary: "Tetragon policy event(s) in media namespace (sensitive file access)"

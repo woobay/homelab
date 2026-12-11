@@ -1,0 +1,156 @@
+---
+# Default deny for every pod in the namespace (ingress + egress).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  endpointSelector: {}
+  ingress:
+    - {}
+  egress:
+    - {}
+---
+# Pods may resolve DNS.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-dns
+spec:
+  endpointSelector: {}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "*"
+---
+# Public apps: ingress only from the Envoy proxies in the networking namespace.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-envoy-ingress
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [jellyfin, jellyseer, jellystat]
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: networking
+      toPorts:
+        - ports:
+            - port: "8096"
+              protocol: TCP
+            - port: "5055"
+              protocol: TCP
+            - port: "3000"
+              protocol: TCP
+---
+# NFS server + internet HTTPS (metadata/APIs). Private ranges stay blocked.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-nfs-and-internet
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [jellyfin, jellyseer]
+  egress:
+    - toCIDR:
+        - 192.168.20.5/32
+      toPorts:
+        - ports:
+            - port: "2049"
+              protocol: TCP
+            - port: "111"
+              protocol: ANY
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+            - port: "80"
+              protocol: TCP
+---
+# Jellyseerr -> Jellyfin, Radarr, Sonarr
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jellyseer-internal-egress
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: jellyseer
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:app.kubernetes.io/name: jellyfin
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: downloads
+            k8s:app.kubernetes.io/name: radarr
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: downloads
+            k8s:app.kubernetes.io/name: sonarr
+---
+# Jellystat -> Jellyfin + its Postgres
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jellystat-internal
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: jellystat
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:app.kubernetes.io/name: jellyfin
+        - matchLabels:
+            k8s:app.kubernetes.io/name: jellystat
+---
+# Allow Jellystat pods to receive from each other (app <-> db).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jellystat-intra
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: jellystat
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:app.kubernetes.io/name: jellystat
+---
+# Jellyfin receives from Jellyseerr and Jellystat.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jellyfin-from-media-apps
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: jellyfin
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:app.kubernetes.io/name: jellyseer
+        - matchLabels:
+            k8s:app.kubernetes.io/name: jellystat

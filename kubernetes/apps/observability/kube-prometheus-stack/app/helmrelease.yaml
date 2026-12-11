@@ -64,6 +64,8 @@ spec:
                   storage: 50Gi
     alertmanager:
       alertmanagerSpec:
+        secrets:
+          - alertmanager-discord
         storage:
           volumeClaimTemplate:
             spec:
@@ -72,7 +74,20 @@ spec:
               resources:
                 requests:
                   storage: 2Gi
-      # no notification receiver configured on purpose (alerts visible in UI only)
+      config:
+        route:
+          receiver: "null"
+          group_by: ["alertname", "namespace"]
+          routes:
+            - receiver: discord-security
+              matchers:
+                - security = "true"
+        receivers:
+          - name: "null"
+          - name: discord-security
+            discord_configs:
+              - webhook_url_file: /etc/alertmanager/secrets/alertmanager-discord/webhook_url
+                send_resolved: true
     # Talos: control plane components are bound to 0.0.0.0 (see talos/talconfig.yaml)
     kubeEtcd:
       enabled: true
