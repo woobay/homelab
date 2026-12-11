@@ -96,9 +96,9 @@ spec:
         enabled: true
 
     hubble:
-      enabled: true
+      enabled: false
       relay:
-        enabled: true
+        enabled: # https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
         rollOutPods: true
         resources:
           requests:
