@@ -77,7 +77,7 @@ spec:
         path: "/mnt/main/media"
         globalMounts:
           - path: /media
-            readOnly: false
+            readOnly: true
       downloads:
         enabled: true
         type: nfs
@@ -85,5 +85,5 @@ spec:
         path: "/mnt/main/downloads"
         globalMounts:
           - path: /downloads
-            readOnly: false
+            readOnly: true
 ---

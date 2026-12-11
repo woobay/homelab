@@ -1,0 +1,33 @@
+---
+# OBSERVE ONLY (no Sigkill/Override). Logs reads of credential files by pods in
+# the internet-facing media namespace. Add an action later once output is clean.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: media-sensitive-file-access
+  namespace: media
+spec:
+  kprobes:
+    - call: security_file_permission
+      syscall: false
+      return: true
+      args:
+        - index: 0
+          type: file
+        - index: 1
+          type: int
+      returnArg:
+        index: 0
+        type: int
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Prefix
+              values:
+                - /var/run/secrets/kubernetes.io/serviceaccount
+                - /etc/shadow
+                - /root/.ssh
+            - index: 1
+              operator: Equal
+              values:
+                - "4"

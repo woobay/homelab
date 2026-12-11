@@ -1,0 +1,9 @@
+---
+# PLACEHOLDER: replace webhook_url with the real Discord webhook, then run
+#   sops --encrypt --in-place alertmanager-discord.sops.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: alertmanager-discord
+stringData:
+  webhook_url: https://discord.com/api/webhooks/000000000000000000/FAKE_TOKEN_REPLACE_ME
