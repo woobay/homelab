@@ -2,7 +2,7 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: grafana
+  name: grafanagra
 spec:
   interval: 15m
   layerSelector:
@@ -172,6 +172,7 @@ spec:
       - grafana-clock-panel
       - grafana-piechart-panel
       - grafana-worldmap-panel
+      - marcusolsson-dynamictext-panel
     serviceMonitor:
       enabled: true
     route:
