@@ -434,7 +434,7 @@
     },
     {
       "id": 15,
-      "title": "Tetragon events in media (live log)",
+      "title": "Tetragon kprobe/exec events in media (Loki)",
       "type": "logs",
       "datasource": {
         "type": "loki",
@@ -449,7 +449,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "{namespace=\"security\"} |= \"media\" |~ \"process_kprobe|process_exec\"",
+          "expr": "{k8s_namespace_name=\"security\"} |= \"process_kprobe\" |~ `\"namespace\":\\s*\"media\"`",
           "legendFormat": "",
           "datasource": {
             "type": "loki",
