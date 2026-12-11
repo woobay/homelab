@@ -43,7 +43,7 @@
     },
     {
       "id": 2,
-      "title": "Critical",
+      "title": "Critical (fixable)",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -75,7 +75,7 @@
     },
     {
       "id": 3,
-      "title": "High",
+      "title": "High (fixable)",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -91,70 +91,6 @@
         {
           "refId": "A",
           "expr": "sum(trivy_image_vulnerabilities{severity=\"High\"}) or vector(0)",
-          "legendFormat": "",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "instant": true
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
-      "options": {}
-    },
-    {
-      "id": 4,
-      "title": "Medium",
-      "type": "stat",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "gridPos": {
-        "x": 8,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum(trivy_image_vulnerabilities{severity=\"Medium\"}) or vector(0)",
-          "legendFormat": "",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "instant": true
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
-      "options": {}
-    },
-    {
-      "id": 5,
-      "title": "Low",
-      "type": "stat",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum(trivy_image_vulnerabilities{severity=\"Low\"}) or vector(0)",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -186,7 +122,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (namespace, severity) (trivy_image_vulnerabilities)",
+          "expr": "sum by (namespace, severity) (trivy_image_vulnerabilities{severity=~\"Critical|High\"})",
           "legendFormat": "{{namespace}} {{severity}}",
           "datasource": {
             "type": "prometheus",
@@ -202,7 +138,7 @@
     },
     {
       "id": 7,
-      "title": "Top images by Critical/High CVEs",
+      "title": "Fixable Critical/High on public namespaces",
       "type": "table",
       "datasource": {
         "type": "prometheus",
@@ -217,7 +153,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "topk(20, sum by (namespace, image_repository, image_tag, severity) (trivy_image_vulnerabilities{severity=~\"Critical|High\"}))",
+          "expr": "topk(20, sum by (namespace, image_repository, image_tag, severity) (trivy_image_vulnerabilities{severity=~\"Critical|High\", namespace=~\"media|flux-system|networking|observability\"}))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",

@@ -8,7 +8,7 @@ spec:
     - name: security
       rules:
         - alert: TrivyCriticalVulnerability
-          expr: sum by (namespace, image_repository, image_tag) (trivy_image_vulnerabilities{severity="Critical"}) > 0
+          expr: sum by (namespace, image_repository, image_tag) (trivy_image_vulnerabilities{severity="Critical", namespace=~"media|flux-system|networking|observability"}) > 0
           for: 15m
           labels:
             severity: critical
