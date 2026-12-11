@@ -95,29 +95,6 @@ spec:
       dashboards:
         enabled: true
 
-    hubble:
-      enabled: false
-      relay:
-        enabled: false
-        rollOutPods: true
-        resources:
-          requests:
-            cpu: 100m
-            memory: 128Mi
-          limits:
-            cpu: 200m
-            memory: 256Mi
-      ui:
-        enabled: true
-        rollOutPods: true
-        resources:
-          requests:
-            cpu: 100m
-            memory: 128Mi
-          limits:
-            cpu: 200m
-            memory: 256Mi
-
     prometheus:
       enabled: false
       serviceMonitor:
