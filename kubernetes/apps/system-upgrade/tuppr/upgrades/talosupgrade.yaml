@@ -10,9 +10,26 @@ spec:
   policy:
     debug: true
     placement: hard
+    # Wait for Longhorn volumes to detach before reboot (avoids Multi-Attach / pinned volumes)
+    waitForVolumeDetach: true
+    drainTimeout: 5m
+    timeout: 30m
   drain:
     enabled: true
+  # Only start upgrades overnight; a running upgrade always finishes.
+  maintenance:
+    windows:
+      - start: "0 2 * * *"
+        duration: "4h"
+        timezone: "America/Toronto"
   healthChecks:
     - apiVersion: v1
       kind: Node
       expr: status.conditions.exists(c, c.type == "Ready" && c.status == "True")
+      description: all nodes Ready
+    # Hold the next node until Longhorn replicas have rebuilt
+    - apiVersion: longhorn.io/v1beta2
+      kind: Volume
+      namespace: longhorn-system
+      expr: status.state != "attached" || status.robustness == "healthy"
+      description: attached Longhorn volumes healthy
