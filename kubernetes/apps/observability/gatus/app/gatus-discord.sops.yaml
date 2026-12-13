@@ -1,9 +1,21 @@
----
-# PLACEHOLDER: replace the webhook URL, then run
-#   sops --encrypt --in-place gatus-discord.sops.yaml
 apiVersion: v1
 kind: Secret
 metadata:
-  name: gatus-discord
+    name: gatus-discord
 stringData:
-  DISCORD_WEBHOOK_URL: https://discord.com/api/webhooks/000000000000000000/FAKE_TOKEN_REPLACE_ME
+    DISCORD_WEBHOOK_URL: ENC[AES256_GCM,data:n/baA0WGAqoOWlAhZmY2y4Qb4Skxq8HOmdFXgXaNScxEOvZ9AGT6ZBLEjdcdswlWjveIT7/z2EpJaHsJzD2fwKMIhUHVquQjUhfYlmkfzXiVN0+Jjzj623vRLKBW9VIAsTVd8l2ulwMrj0ob3H8e+TQoLQKJehCJyQ==,iv:LTluKvEZBCFO5YtLylKPTufFkKF/AhSZOOr1LLYThYg=,tag:EUP0yH0nJpMNTtHmm8K1Lw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA0R2tDdy8zWDFOUjJGSXYv
+            ZjUwQTlWSVB4eFpkcVNHSGJpT1BOSENJTjFBCmFKVG9qVEdLczlKZ3NIbHR6OEsw
+            V1hRRHVNZXVLc0VjU0hKMHNYS2JrOVUKLS0tIFNJR2RJNU5kaGJ0S0pXZzM4U0kv
+            bmNMdXhxZEllZGZtZXFxeUt6TFhKNW8K51DVY6EEYXKOSxKNQGbTeC4CyP1E9gqM
+            TDWmenLuw98MOk7E9Byi1W4i+K9qgrJjWs00wDB0GbE7Z4KibTycVw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age13x2kx6gsqu5zwk9ryqfess4k9ytl7c06wktnulalnq76kgpem4pqqhkj4y
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-13T21:21:49Z"
+    mac: ENC[AES256_GCM,data:8wph1Uvb0ob4OaF/2WkaRkQX01DhtYoKUcZl2x4f3nLJy1bjMgKjjrnxsU3RepMnHbKbdivr3OVGVSjGJIherA1IupaXbTZumTkugBZQpv0sgKweoQIHAc2/t5ZrPNYS8Y3eOnpg2K7U8co8ZvoIbydj8p4evMInQ8JKTCRC0Bk=,iv:dPUS1Ctpu9a3nvAGJOmedmuLMwm91kQh8GN3RdR6sVI=,tag:haMZWCLxQvRxWgvj+KurmA==,type:str]
+    version: 3.13.3

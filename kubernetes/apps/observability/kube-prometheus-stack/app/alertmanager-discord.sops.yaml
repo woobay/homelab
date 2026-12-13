@@ -1,11 +1,23 @@
----
-# PLACEHOLDER: replace the webhook URLs with real Discord webhooks, then run
-#   sops --encrypt --in-place alertmanager-discord.sops.yaml
 apiVersion: v1
 kind: Secret
 metadata:
-  name: alertmanager-discord
+    name: alertmanager-discord
 stringData:
-  webhook_critical: https://discord.com/api/webhooks/000000000000000000/FAKE_TOKEN_REPLACE_ME
-  webhook_warning: https://discord.com/api/webhooks/000000000000000000/FAKE_TOKEN_REPLACE_ME
-  webhook_network: https://discord.com/api/webhooks/000000000000000000/FAKE_TOKEN_REPLACE_ME
+    webhook_critical: ENC[AES256_GCM,data:/vJTgqyr+V10aJGPMaLYCqtuCC0nemopmlZOv2QVZjgzWCF73Orra9rpRuXUmmGuUpL1R5334kd2o2adIL4zFI3bOSSSY2veAZfxay9iecYyFAJAQMxacFSB2g1KJ48ONIEHPrWQ9FNw5neAatB7I7SPwTklfbVyuw==,iv:G/B5GgFF96JtvSC1mr4yPGpXH/Kca7S3Qc9CWobRnLg=,tag:FQV/32VRPDw7IDjv39WZ8g==,type:str]
+    webhook_warning: ENC[AES256_GCM,data:QZ+jQq1vVfyQOSq+usIn6r+0uOV38wJCg9/BBJNuOaNK1tPbGVAb0kdSBrOrQOEmxb7EwXkADQ4Fp9GffKPfUcc/c2T3rvzKNntQhL5OcNxqDCffAlNzZPOMKRIv8WjxOQVaM49bDC+AILSq0EN99jY4u5oEy8Pudg==,iv:uJ1SVV5+t2anTU9SNQEbAsjy8w6WouYF35qtwWDAzJo=,tag:WTXOUcQsVtSgrjVJDqRtfw==,type:str]
+    webhook_network: ENC[AES256_GCM,data:CVgpoUVVhwohpw0GLA7nlIyyZd+HO8xAyJyIFUlnTxxmWceEWnHwz4vAeclrS35RFIG1Cef/i6WnRXqrHvHXrqBLFyCIkRrjnn63YWshi8g7bRppFShnYJLQZ31cgYwqPLijAbnEjS+9nHcpzOy2d2L2Ne4/Z0gEsw==,iv:1lhOOWWcYGcLJmcNs8ER7b/UwZ54hLLTDKYrMwGAL44=,tag:dC98+k+wTcPxz0t2rMGQOg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBieWZXMHZzNGszZHNFek5n
+            ekozNmVtWTRPcTBrS2ZxdHdjRW5TZ2hka2lnCjl4RHFpZmcvTitLeFJDL1ZuZFR5
+            UnUzL1kraUNxSmFpbUdDN0pwcklsWDAKLS0tIHNnVkVNSjhONkRhRE5xQ3g3SFJm
+            MHpOc2RFblRUQ2pBZS9Ga1l4SzBEazQKuAxp+vHpjj0FsUoxL5xgxmw/HKMuWC8L
+            C+/q//1UoTxCHQl49W/3r/Jh4b8SRk8nfLXYuIhAjw8+njndEuKgOA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age13x2kx6gsqu5zwk9ryqfess4k9ytl7c06wktnulalnq76kgpem4pqqhkj4y
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-13T21:23:03Z"
+    mac: ENC[AES256_GCM,data:DLlJU4h2a5R8BUXDaWCJxDlPaoXt3PFxgH87+RQVtZP7p7Vth3vAJEXawNWYEhrUOEODIdlQciMc3jk4UQAbKMIks8j9h7IyaofkS4frV7d2rLwX312HNSX/CRnwUQH/fjc3Eat/7I+FEhcESd0OKhCbkVHvYJ49vNRZbhh3RtQ=,iv:9pbHX3JvpRvVheg+0mcgfuYRJldA3Y9+SSymscNti6o=,tag:esbFAoavF0/X4P6qo9u4JA==,type:str]
+    version: 3.13.3
