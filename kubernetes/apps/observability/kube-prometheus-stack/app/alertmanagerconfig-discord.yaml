@@ -40,15 +40,24 @@ spec:
             name: alertmanager-discord
             key: webhook_critical
           sendResolved: true
+          message: |-
+            {{ range .Alerts }}[{{ if eq .Status "resolved" }}RESOLVED{{ else }}FIRING{{ end }}] {{ if .Annotations.runbook_url }}[{{ .Annotations.summary }}]({{ .Annotations.runbook_url }}){{ else }}{{ .Annotations.summary }}{{ end }}
+            {{ end }}
     - name: discord-warning
       discordConfigs:
         - apiURL:
             name: alertmanager-discord
             key: webhook_warning
           sendResolved: true
+          message: |-
+            {{ range .Alerts }}[{{ if eq .Status "resolved" }}RESOLVED{{ else }}FIRING{{ end }}] {{ if .Annotations.runbook_url }}[{{ .Annotations.summary }}]({{ .Annotations.runbook_url }}){{ else }}{{ .Annotations.summary }}{{ end }}
+            {{ end }}
     - name: discord-network
       discordConfigs:
         - apiURL:
             name: alertmanager-discord
             key: webhook_network
           sendResolved: true
+          message: |-
+            {{ range .Alerts }}[{{ if eq .Status "resolved" }}RESOLVED{{ else }}FIRING{{ end }}] {{ if .Annotations.runbook_url }}[{{ .Annotations.summary }}]({{ .Annotations.runbook_url }}){{ else }}{{ .Annotations.summary }}{{ end }}
+            {{ end }}

@@ -8,13 +8,14 @@ spec:
     - name: security
       rules:
         - alert: TrivyCriticalVulnerability
-          expr: sum by (namespace, image_repository, image_tag) (trivy_image_vulnerabilities{severity="Critical", namespace=~"media|flux-system|networking|observability"}) > 0
+          expr: sum by (namespace) (trivy_image_vulnerabilities{severity="Critical", namespace=~"media|flux-system|networking|observability"}) > 0
           for: 15m
           labels:
             severity: critical
             security: "true"
           annotations:
-            summary: "Critical CVE in {{ $labels.namespace }}/{{ $labels.image_repository }}:{{ $labels.image_tag }}"
+            summary: "{{ $value | humanize }} critical CVEs in {{ $labels.namespace }}"
+            runbook_url: "https://grafana.woo-ops.dev/d/sec-trivy-tetragon"
         - alert: TetragonDown
           expr: absent(up{job=~".*tetragon.*"} == 1)
           for: 10m
@@ -23,6 +24,7 @@ spec:
             security: "true"
           annotations:
             summary: Tetragon is not reporting metrics
+            runbook_url: "https://grafana.woo-ops.dev/d/sec-trivy-tetragon"
         - alert: TetragonKprobeEventInMedia
           expr: sum by (namespace) (increase(tetragon_events_total{type="PROCESS_KPROBE", namespace="media"}[10m])) > 0
           labels:
@@ -30,3 +32,4 @@ spec:
             security: "true"
           annotations:
             summary: "Tetragon policy event(s) in media namespace (sensitive file access)"
+            runbook_url: "https://grafana.woo-ops.dev/d/sec-trivy-tetragon"
