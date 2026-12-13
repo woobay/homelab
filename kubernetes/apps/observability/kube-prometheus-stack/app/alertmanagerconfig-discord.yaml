@@ -1,0 +1,54 @@
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: discord
+  namespace: observability
+  labels:
+    alertmanagerConfig: discord
+spec:
+  route:
+    receiver: "null"
+    groupBy: ["alertname", "namespace"]
+    routes:
+      - receiver: "null"
+        matchers:
+          - name: alertname
+            value: "Watchdog|InfoInhibitor"
+            matchType: =~
+      - receiver: discord-network
+        matchers:
+          - name: category
+            value: network
+      - receiver: discord-critical
+        matchers:
+          - name: severity
+            value: critical
+      - receiver: discord-critical
+        matchers:
+          - name: security
+            value: "true"
+      - receiver: discord-warning
+        matchers:
+          - name: severity
+            value: warning
+  receivers:
+    - name: "null"
+    - name: discord-critical
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord
+            key: webhook_critical
+          sendResolved: true
+    - name: discord-warning
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord
+            key: webhook_warning
+          sendResolved: true
+    - name: discord-network
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord
+            key: webhook_network
+          sendResolved: true
