@@ -6,6 +6,15 @@ connectivity:
 
 metrics: true
 
+alerting:
+  discord:
+    webhook-url: ${DISCORD_WEBHOOK_URL}
+    default-alert:
+      enabled: true
+      failure-threshold: 3
+      success-threshold: 2
+      send-on-resolved: true
+
 ui:
   title: Status | Gatus
   header: Status

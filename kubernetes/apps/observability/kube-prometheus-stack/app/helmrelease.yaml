@@ -79,14 +79,34 @@ spec:
           receiver: "null"
           group_by: ["alertname", "namespace"]
           routes:
-            - receiver: discord-security
+            - receiver: "null"
+              matchers:
+                - alertname =~ "Watchdog|InfoInhibitor"
+            - receiver: discord-network
+              matchers:
+                - category = "network"
+            - receiver: discord-critical
+              matchers:
+                - severity = "critical"
+            - receiver: discord-critical
               matchers:
                 - security = "true"
+            - receiver: discord-warning
+              matchers:
+                - severity = "warning"
         receivers:
           - name: "null"
-          - name: discord-security
+          - name: discord-critical
             discord_configs:
-              - webhook_url_file: /etc/alertmanager/secrets/alertmanager-discord/webhook_url
+              - webhook_url_file: /etc/alertmanager/secrets/alertmanager-discord/webhook_critical
+                send_resolved: true
+          - name: discord-warning
+            discord_configs:
+              - webhook_url_file: /etc/alertmanager/secrets/alertmanager-discord/webhook_warning
+                send_resolved: true
+          - name: discord-network
+            discord_configs:
+              - webhook_url_file: /etc/alertmanager/secrets/alertmanager-discord/webhook_network
                 send_resolved: true
     # Talos: control plane components are bound to 0.0.0.0 (see talos/talconfig.yaml)
     kubeEtcd:

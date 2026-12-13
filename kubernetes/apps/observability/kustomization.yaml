@@ -13,6 +13,7 @@ resources:
   - ./tempo/ks.yaml
   - ./otel/ks.yaml
   - ./grafana/ks.yaml
+  - ./unpoller/ks.yaml
 components:
   - ../../components/namespace
   - ../../components/sops

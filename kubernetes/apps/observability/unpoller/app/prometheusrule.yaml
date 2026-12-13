@@ -1,0 +1,41 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: unpoller
+spec:
+  groups:
+    - name: unifi
+      rules:
+        - alert: UnpollerDown
+          expr: absent(up{job=~".*unpoller.*"} == 1)
+          for: 10m
+          labels:
+            severity: warning
+            category: network
+          annotations:
+            summary: unpoller is not reporting UniFi metrics
+        - alert: UnifiDeviceOffline
+          expr: unpoller_device_uptime_seconds < 120
+          for: 0m
+          labels:
+            severity: warning
+            category: network
+          annotations:
+            summary: "UniFi device {{ $labels.name }} restarted or is offline"
+        - alert: UnifiDeviceMetricsMissing
+          expr: (unpoller_device_uptime_seconds offset 15m) unless unpoller_device_uptime_seconds
+          for: 5m
+          labels:
+            severity: critical
+            category: network
+          annotations:
+            summary: "UniFi device {{ $labels.name }} stopped reporting"
+        - alert: UnifiWanDown
+          expr: unpoller_device_wan_up == 0
+          for: 2m
+          labels:
+            severity: critical
+            category: network
+          annotations:
+            summary: "UniFi WAN is down on {{ $labels.name }}"

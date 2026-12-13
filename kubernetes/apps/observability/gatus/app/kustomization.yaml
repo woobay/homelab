@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ./helmrelease.yaml
   - ./rbac.yaml
+  - ./gatus-discord.sops.yaml
 configMapGenerator:
   - name: gatus-configmap
     files:

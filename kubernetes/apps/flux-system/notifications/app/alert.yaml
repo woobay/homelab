@@ -1,0 +1,107 @@
+---
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: flux-errors
+spec:
+  summary: Flux reconciliation failure
+  providerRef:
+    name: discord
+  eventSeverity: error
+  eventSources:
+    - kind: Kustomization
+      name: "*"
+      namespace: actions-runner-system
+    - kind: Kustomization
+      name: "*"
+      namespace: books
+    - kind: Kustomization
+      name: "*"
+      namespace: cert-manager
+    - kind: Kustomization
+      name: "*"
+      namespace: downloads
+    - kind: Kustomization
+      name: "*"
+      namespace: flux-system
+    - kind: Kustomization
+      name: "*"
+      namespace: games
+    - kind: Kustomization
+      name: "*"
+      namespace: home
+    - kind: Kustomization
+      name: "*"
+      namespace: kube-system
+    - kind: Kustomization
+      name: "*"
+      namespace: longhorn-system
+    - kind: Kustomization
+      name: "*"
+      namespace: media
+    - kind: Kustomization
+      name: "*"
+      namespace: networking
+    - kind: Kustomization
+      name: "*"
+      namespace: observability
+    - kind: Kustomization
+      name: "*"
+      namespace: security
+    - kind: Kustomization
+      name: "*"
+      namespace: system-upgrade
+    - kind: Kustomization
+      name: "*"
+      namespace: volsync-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: actions-runner-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: books
+    - kind: HelmRelease
+      name: "*"
+      namespace: cert-manager
+    - kind: HelmRelease
+      name: "*"
+      namespace: downloads
+    - kind: HelmRelease
+      name: "*"
+      namespace: flux-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: games
+    - kind: HelmRelease
+      name: "*"
+      namespace: home
+    - kind: HelmRelease
+      name: "*"
+      namespace: kube-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: longhorn-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: media
+    - kind: HelmRelease
+      name: "*"
+      namespace: networking
+    - kind: HelmRelease
+      name: "*"
+      namespace: observability
+    - kind: HelmRelease
+      name: "*"
+      namespace: security
+    - kind: HelmRelease
+      name: "*"
+      namespace: system-upgrade
+    - kind: HelmRelease
+      name: "*"
+      namespace: volsync-system
+    - kind: OCIRepository
+      name: "*"
+      namespace: flux-system
+    - kind: GitRepository
+      name: "*"
+      namespace: flux-system

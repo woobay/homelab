@@ -1,0 +1,9 @@
+---
+# PLACEHOLDER: replace the webhook URL, then run
+#   sops --encrypt --in-place gatus-discord.sops.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gatus-discord
+stringData:
+  DISCORD_WEBHOOK_URL: https://discord.com/api/webhooks/000000000000000000/FAKE_TOKEN_REPLACE_ME
