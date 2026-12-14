@@ -14,8 +14,6 @@ spec:
     waitForVolumeDetach: true
     drainTimeout: 5m
     timeout: 30m
-  drain:
-    enabled: true
   # Only start upgrades overnight; a running upgrade always finishes.
   maintenance:
     windows:

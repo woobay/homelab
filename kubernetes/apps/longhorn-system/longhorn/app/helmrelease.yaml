@@ -36,6 +36,7 @@ spec:
       defaultDataPath: /var/mnt/longhorn
       defaultReplicaCount: 2
       createDefaultDiskLabeledNodes: true
+      nodeDrainPolicy: allow-if-replica-is-stopped
     csi:
       attacherReplicaCount: 3
       provisionerReplicaCount: 3
