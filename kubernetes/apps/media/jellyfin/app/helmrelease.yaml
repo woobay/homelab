@@ -14,6 +14,19 @@ spec:
         enabled: true
         type: statefulset
         replicas: 1
+        initContainers:
+          init-encoding:
+            image:
+              repository: busybox
+              tag: "1.37"
+            command:
+              - sh
+              - -c
+              - |
+                set -e
+                mkdir -p /config/config
+                rm -f /config/config/encoding.xml
+                cp /defaults/encoding.xml /config/config/encoding.xml
         containers:
           main:
             image:
@@ -120,12 +133,4 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /cache
-      # Skylake iGPU cannot HW-decode 10-bit HEVC or VPP-tonemap; force SW decode
-      # + OpenCL tonemap. Read-only so these settings stay reproducible via Git.
-      encoding:
-        type: configMap
-        name: "{{ .Release.Name }}-configmap"
-        globalMounts:
-          - path: /config/config/encoding.xml
-            subPath: encoding.xml
-            readOnly: true
+      # Skylake iGPU cannot HW-decode 10-bit
