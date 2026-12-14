@@ -73,6 +73,7 @@ spec:
               - --registry=txt
               - --source=gateway-httproute
               - --source=service
+              - --gateway-name=envoy-internal
               - --txt-owner-id=k8s
               - --txt-prefix=k8s.
             probes:
