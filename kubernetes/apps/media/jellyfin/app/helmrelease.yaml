@@ -133,4 +133,14 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /cache
-      # Skylake iGPU cannot HW-decode 10-bit
+      # Skylake iGPU cannot HW-decode 10-bit HEVC or VPP-tonemap; force SW decode
+      # + OpenCL tonemap. Copied from the ConfigMap on every pod start so these
+      # settings stay reproducible via Git (Jellyfin needs the file writable).
+      encoding:
+        type: configMap
+        name: "{{ .Release.Name }}-configmap"
+        advancedMounts:
+          main:
+            init-encoding:
+              - path: /defaults
+                readOnly: true
