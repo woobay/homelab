@@ -65,7 +65,7 @@ spec:
     matchExpressions:
       - key: app.kubernetes.io/name
         operator: In
-        values: [jellyfin, jellyseer]
+        values: [jellyfin, jellyseer, recyclarr]
   egress:
     - toCIDR:
         - 192.168.20.5/32
@@ -154,3 +154,21 @@ spec:
             k8s:app.kubernetes.io/name: jellyseer
         - matchLabels:
             k8s:app.kubernetes.io/name: jellystat
+---
+# Recyclarr -> Sonarr/Radarr APIs in the downloads namespace.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: recyclarr-egress
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: recyclarr
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: downloads
+            k8s:app.kubernetes.io/name: radarr
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: downloads
+            k8s:app.kubernetes.io/name: sonarr
