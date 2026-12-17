@@ -50,13 +50,12 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
     persistence:
       config:
-        enabled: true
-        type: nfs
-        server: "192.168.20.5"
-        path: "/mnt/storage/config/recyclarr"
+        type: persistentVolumeClaim
+        storageClass: longhorn
+        accessMode: ReadWriteOnce
+        size: 1Gi
         globalMounts:
           - path: /config
-            readOnly: false
       config-file:
         type: configMap
         name: "{{ .Release.Name }}-configmap"
