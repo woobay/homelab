@@ -4,7 +4,8 @@ kind: Alert
 metadata:
   name: flux-errors
 spec:
-  summary: Flux reconciliation failure
+  eventMetadata:
+    summary: Flux reconciliation failure
   providerRef:
     name: discord
   eventSeverity: error
