@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: home
 resources:
   - ./homarr/ks.yaml
+  - ./homeassistant/ks.yaml
 components:
   - ../../components/namespace
   - ../../components/sops

@@ -1,0 +1,81 @@
+---
+title: Homelab
+views:
+  - title: Homelab
+    path: home
+    icon: mdi:home
+    cards:
+      - type: markdown
+        content: |
+          ## Homelab
+          Live telemetry from Prometheus, refreshed every 30 seconds.
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+          - type: gauge
+            entity: sensor.homelab_nodes_ready
+            name: Nodes Ready
+            min: 0
+            max: 3
+            needle: true
+            severity:
+              red: 0
+              yellow: 2
+              green: 3
+          - type: gauge
+            entity: sensor.homelab_cpu_usage
+            name: CPU Usage
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              green: 0
+              yellow: 70
+              red: 90
+          - type: gauge
+            entity: sensor.homelab_memory_usage
+            name: Memory Usage
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              green: 0
+              yellow: 70
+              red: 90
+      - type: grid
+        columns: 4
+        square: false
+        cards:
+          - type: tile
+            entity: sensor.homelab_pods_running
+            name: Pods Running
+            icon: mdi:cube-outline
+            color: blue
+          - type: tile
+            entity: sensor.homelab_unavailable_deployments
+            name: Unavailable Deployments
+            icon: mdi:alert-circle-outline
+            color: amber
+          - type: tile
+            entity: sensor.homelab_failing_checks
+            name: Failing Checks
+            icon: mdi:heart-pulse
+            color: orange
+          - type: tile
+            entity: sensor.homelab_firing_alerts
+            name: Firing Alerts
+            icon: mdi:bell-alert-outline
+            color: red
+      - type: history-graph
+        title: Cluster CPU and Memory (1h)
+        hours_to_show: 1
+        entities:
+          - entity: sensor.homelab_cpu_usage
+            name: CPU
+          - entity: sensor.homelab_memory_usage
+            name: Memory
+      - type: markdown
+        content: |
+          ### Quick links
+          [Grafana](https://grafana.woo-ops.dev) | [Gatus](https://gatus.woo-ops.dev) | [Homarr](https://homarr.woo-ops.dev) | [Jellyfin](https://jellyfin.woo-ops.dev) | [Sonarr](https://sonarr.woo-ops.dev) | [Radarr](https://radarr.woo-ops.dev) | [qBittorrent](https://qbittorrent.woo-ops.dev)
