@@ -208,12 +208,11 @@ rest_command:
     url: !secret sabnzbd_resume_url
     method: GET
 
-switch:
-  - platform: template
-    switches:
-      sabnzbd_paused:
-        friendly_name: SABnzbd Paused
-        value_template: "{{ states('sensor.homelab_sabnzbd_paused') | bool }}"
+template:
+  - switch:
+      - name: SABnzbd Paused
+        unique_id: sabnzbd_paused
+        state: "{{ states('sensor.homelab_sabnzbd_paused') | bool }}"
         turn_on:
           - action: rest_command.sabnzbd_pause
         turn_off:
