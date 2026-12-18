@@ -5,6 +5,9 @@ homeassistant:
 
 default_config:
 
+frontend:
+  themes: !include_dir_merge_named themes
+
 http:
   use_x_forwarded_for: true
   trusted_proxies:
@@ -104,3 +107,114 @@ rest:
         state_class: measurement
         value_template: "{{ value_json.data.result[0].value[1] | float(0) | round(0) | int }}"
         availability: "{{ value_json.status == 'success' and value_json.data.result | length > 0 }}"
+  - resource: http://sonarr.downloads.svc.cluster.local/api/v3/queue
+    scan_interval: 60
+    headers:
+      X-Api-Key: !secret sonarr_api_key
+    params:
+      page: 1
+      pageSize: 1
+    sensor:
+      - name: Homelab Sonarr Queue
+        unique_id: homelab_sonarr_queue
+        icon: mdi:television-classic
+        unit_of_measurement: items
+        state_class: measurement
+        value_template: "{{ value_json.totalRecords | int(0) }}"
+  - resource: http://sonarr.downloads.svc.cluster.local/api/v3/health
+    scan_interval: 60
+    headers:
+      X-Api-Key: !secret sonarr_api_key
+    sensor:
+      - name: Homelab Sonarr Issues
+        unique_id: homelab_sonarr_issues
+        icon: mdi:alert-circle-outline
+        unit_of_measurement: issues
+        state_class: measurement
+        value_template: "{{ value_json | length }}"
+  - resource: http://radarr.downloads.svc.cluster.local/api/v3/queue
+    scan_interval: 60
+    headers:
+      X-Api-Key: !secret radarr_api_key
+    params:
+      page: 1
+      pageSize: 1
+    sensor:
+      - name: Homelab Radarr Queue
+        unique_id: homelab_radarr_queue
+        icon: mdi:movie-open
+        unit_of_measurement: items
+        state_class: measurement
+        value_template: "{{ value_json.totalRecords | int(0) }}"
+  - resource: http://radarr.downloads.svc.cluster.local/api/v3/health
+    scan_interval: 60
+    headers:
+      X-Api-Key: !secret radarr_api_key
+    sensor:
+      - name: Homelab Radarr Issues
+        unique_id: homelab_radarr_issues
+        icon: mdi:alert-circle-outline
+        unit_of_measurement: issues
+        state_class: measurement
+        value_template: "{{ value_json | length }}"
+  - resource: http://prowlarr.downloads.svc.cluster.local/api/v1/health
+    scan_interval: 60
+    headers:
+      X-Api-Key: !secret prowlarr_api_key
+    sensor:
+      - name: Homelab Prowlarr Issues
+        unique_id: homelab_prowlarr_issues
+        icon: mdi:alert-circle-outline
+        unit_of_measurement: issues
+        state_class: measurement
+        value_template: "{{ value_json | length }}"
+  - resource: http://sabnzbd.downloads.svc.cluster.local/api
+    scan_interval: 30
+    params:
+      mode: queue
+      output: json
+      apikey: !secret sabnzbd_api_key
+    sensor:
+      - name: Homelab SABnzbd Speed
+        unique_id: homelab_sabnzbd_speed
+        icon: mdi:download-network
+        unit_of_measurement: MB/s
+        state_class: measurement
+        value_template: "{{ (value_json.queue.kbpersec | float(0) / 1024) | round(2) }}"
+        availability: "{{ value_json.queue is defined }}"
+      - name: Homelab SABnzbd Queue
+        unique_id: homelab_sabnzbd_queue
+        icon: mdi:download-box
+        unit_of_measurement: items
+        state_class: measurement
+        value_template: "{{ value_json.queue.noofslots | int(0) }}"
+        availability: "{{ value_json.queue is defined }}"
+      - name: Homelab SABnzbd Status
+        unique_id: homelab_sabnzbd_status
+        icon: mdi:progress-download
+        value_template: "{{ value_json.queue.status }}"
+        availability: "{{ value_json.queue is defined }}"
+      - name: Homelab SABnzbd Paused
+        unique_id: homelab_sabnzbd_paused
+        icon: mdi:pause-circle-outline
+        value_template: "{{ value_json.queue.paused | bool(false) }}"
+        availability: "{{ value_json.queue is defined }}"
+
+rest_command:
+  sabnzbd_pause:
+    url: !secret sabnzbd_pause_url
+    method: GET
+  sabnzbd_resume:
+    url: !secret sabnzbd_resume_url
+    method: GET
+
+switch:
+  - platform: template
+    switches:
+      sabnzbd_paused:
+        friendly_name: SABnzbd Paused
+        value_template: "{{ states('sensor.homelab_sabnzbd_paused') | bool }}"
+        turn_on:
+          - action: rest_command.sabnzbd_pause
+        turn_off:
+          - action: rest_command.sabnzbd_resume

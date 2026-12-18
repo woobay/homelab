@@ -4,78 +4,188 @@ views:
   - title: Homelab
     path: home
     icon: mdi:home
-    cards:
-      - type: markdown
-        content: |
-          ## Homelab
-          Live telemetry from Prometheus, refreshed every 30 seconds.
+    theme: homelab
+    type: sections
+    max_columns: 3
+    sections:
       - type: grid
-        columns: 3
-        square: false
         cards:
-          - type: gauge
-            entity: sensor.homelab_nodes_ready
-            name: Nodes Ready
-            min: 0
-            max: 3
-            needle: true
-            severity:
-              red: 0
-              yellow: 2
-              green: 3
-          - type: gauge
-            entity: sensor.homelab_cpu_usage
-            name: CPU Usage
-            min: 0
-            max: 100
-            needle: true
-            severity:
-              green: 0
-              yellow: 70
-              red: 90
-          - type: gauge
-            entity: sensor.homelab_memory_usage
-            name: Memory Usage
-            min: 0
-            max: 100
-            needle: true
-            severity:
-              green: 0
-              yellow: 70
-              red: 90
+          - type: heading
+            heading: Infrastructure
+            icon: mdi:server
+          - type: grid
+            columns: 3
+            square: false
+            cards:
+              - type: gauge
+                entity: sensor.homelab_nodes_ready
+                name: Nodes Ready
+                min: 0
+                max: 3
+                needle: true
+                severity:
+                  red: 0
+                  yellow: 2
+                  green: 3
+              - type: gauge
+                entity: sensor.homelab_cpu_usage
+                name: CPU Usage
+                min: 0
+                max: 100
+                needle: true
+                severity:
+                  green: 0
+                  yellow: 70
+                  red: 90
+              - type: gauge
+                entity: sensor.homelab_memory_usage
+                name: Memory Usage
+                min: 0
+                max: 100
+                needle: true
+                severity:
+                  green: 0
+                  yellow: 70
+                  red: 90
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: tile
+                entity: sensor.homelab_pods_running
+                name: Pods
+                icon: mdi:cube-outline
+                color: blue
+              - type: tile
+                entity: sensor.homelab_unavailable_deployments
+                name: Unavailable
+                icon: mdi:alert-circle-outline
+                color: amber
+              - type: tile
+                entity: sensor.homelab_failing_checks
+                name: Failing Checks
+                icon: mdi:heart-pulse
+                color: orange
+              - type: tile
+                entity: sensor.homelab_firing_alerts
+                name: Firing Alerts
+                icon: mdi:bell-alert-outline
+                color: red
+          - type: history-graph
+            title: Cluster CPU and Memory
+            hours_to_show: 6
+            entities:
+              - entity: sensor.homelab_cpu_usage
+                name: CPU
+              - entity: sensor.homelab_memory_usage
+                name: Memory
       - type: grid
-        columns: 4
-        square: false
         cards:
-          - type: tile
-            entity: sensor.homelab_pods_running
-            name: Pods Running
-            icon: mdi:cube-outline
-            color: blue
-          - type: tile
-            entity: sensor.homelab_unavailable_deployments
-            name: Unavailable Deployments
-            icon: mdi:alert-circle-outline
-            color: amber
-          - type: tile
-            entity: sensor.homelab_failing_checks
-            name: Failing Checks
-            icon: mdi:heart-pulse
-            color: orange
-          - type: tile
-            entity: sensor.homelab_firing_alerts
-            name: Firing Alerts
-            icon: mdi:bell-alert-outline
-            color: red
-      - type: history-graph
-        title: Cluster CPU and Memory (1h)
-        hours_to_show: 1
-        entities:
-          - entity: sensor.homelab_cpu_usage
-            name: CPU
-          - entity: sensor.homelab_memory_usage
-            name: Memory
-      - type: markdown
-        content: |
-          ### Quick links
-          [Grafana](https://grafana.woo-ops.dev) | [Gatus](https://gatus.woo-ops.dev) | [Homarr](https://homarr.woo-ops.dev) | [Jellyfin](https://jellyfin.woo-ops.dev) | [Sonarr](https://sonarr.woo-ops.dev) | [Radarr](https://radarr.woo-ops.dev) | [qBittorrent](https://qbittorrent.woo-ops.dev)
+          - type: heading
+            heading: Media
+            icon: mdi:play-circle-outline
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: tile
+                entity: sensor.homelab_sonarr_queue
+                name: Sonarr Queue
+                icon: mdi:television-classic
+                color: blue
+              - type: tile
+                entity: sensor.homelab_radarr_queue
+                name: Radarr Queue
+                icon: mdi:movie-open
+                color: purple
+              - type: tile
+                entity: sensor.homelab_sabnzbd_speed
+                name: SABnzbd Speed
+                icon: mdi:download-network
+                color: green
+              - type: tile
+                entity: sensor.homelab_sabnzbd_queue
+                name: SABnzbd Queue
+                icon: mdi:download-box
+                color: cyan
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: tile
+                entity: switch.sabnzbd_paused
+                name: SABnzbd Paused
+                icon: mdi:pause-circle-outline
+                color: orange
+              - type: tile
+                entity: sensor.homelab_sonarr_issues
+                name: Sonarr Issues
+                icon: mdi:alert-circle-outline
+                color: amber
+              - type: tile
+                entity: sensor.homelab_radarr_issues
+                name: Radarr Issues
+                icon: mdi:alert-circle-outline
+                color: amber
+              - type: tile
+                entity: sensor.homelab_prowlarr_issues
+                name: Prowlarr Issues
+                icon: mdi:alert-circle-outline
+                color: amber
+      - type: grid
+        cards:
+          - type: heading
+            heading: Quick Links
+            icon: mdi:open-in-new
+          - type: grid
+            columns: 3
+            square: false
+            cards:
+              - type: button
+                name: Grafana
+                icon: mdi:chart-box-outline
+                tap_action:
+                  action: url
+                  url_path: https://grafana.woo-ops.dev
+              - type: button
+                name: Gatus
+                icon: mdi:heart-pulse
+                tap_action:
+                  action: url
+                  url_path: https://gatus.woo-ops.dev
+              - type: button
+                name: Homarr
+                icon: mdi:view-dashboard
+                tap_action:
+                  action: url
+                  url_path: https://homarr.woo-ops.dev
+              - type: button
+                name: Jellyfin
+                icon: mdi:play-circle
+                tap_action:
+                  action: url
+                  url_path: https://jellyfin.woo-ops.dev
+              - type: button
+                name: Sonarr
+                icon: mdi:television-classic
+                tap_action:
+                  action: url
+                  url_path: https://sonarr.woo-ops.dev
+              - type: button
+                name: Radarr
+                icon: mdi:movie-open
+                tap_action:
+                  action: url
+                  url_path: https://radarr.woo-ops.dev
+              - type: button
+                name: SABnzbd
+                icon: mdi:download
+                tap_action:
+                  action: url
+                  url_path: https://sab.woo-ops.dev
+              - type: button
+                name: qBittorrent
+                icon: mdi:magnet
+                tap_action:
+                  action: url
+                  url_path: https://qbittorrent.woo-ops.dev

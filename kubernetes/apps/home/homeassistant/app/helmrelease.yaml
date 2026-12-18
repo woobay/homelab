@@ -83,3 +83,19 @@ spec:
           - path: /config/ui-lovelace.yaml
             subPath: ui-lovelace.yaml
             readOnly: true
+      themes:
+        type: configMap
+        name: "{{ .Release.Name }}-configmap"
+        items:
+          - key: homelab.yaml
+            path: homelab.yaml
+        globalMounts:
+          - path: /config/themes
+            readOnly: true
+      secrets:
+        type: secret
+        name: homeassistant-secret
+        globalMounts:
+          - path: /config/secrets.yaml
+            subPath: secrets.yaml
+            readOnly: true
