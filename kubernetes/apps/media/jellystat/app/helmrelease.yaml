@@ -43,7 +43,7 @@ spec:
           app:
             image:
               repository: postgres
-              tag: 16-alpine
+              tag: 19-alpine
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
