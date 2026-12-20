@@ -31,4 +31,3 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      VOLSYNC_STORAGECLASS: longhorn-retain

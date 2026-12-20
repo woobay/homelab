@@ -37,4 +37,3 @@ spec:
     substitute:
       APP: *appname
       VOLSYNC_CLAIM: data-jellystat-db-0
-      VOLSYNC_STORAGECLASS: longhorn-retain
