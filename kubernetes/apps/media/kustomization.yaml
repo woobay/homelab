@@ -5,6 +5,8 @@ resources:
   - ./jellyseer/ks.yaml
   - ./jellyfin/ks.yaml
   - ./jellystat/ks.yaml
+  - ./bazarr/ks.yaml
+  - ./tdarr/ks.yaml
   - ./network-policies/ks.yaml
 components:
   - ../../components/namespace

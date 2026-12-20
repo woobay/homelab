@@ -41,7 +41,7 @@ spec:
     matchExpressions:
       - key: app.kubernetes.io/name
         operator: In
-        values: [jellyfin, jellyseer, jellystat]
+        values: [jellyfin, jellyseer, jellystat, bazarr, tdarr]
   ingress:
     - fromEndpoints:
         - matchLabels:
@@ -54,6 +54,10 @@ spec:
               protocol: TCP
             - port: "3000"
               protocol: TCP
+            - port: "6767"
+              protocol: TCP
+            - port: "8265"
+              protocol: TCP
 ---
 # NFS server + internet HTTPS (metadata/APIs). Private ranges stay blocked.
 apiVersion: cilium.io/v2
@@ -65,7 +69,7 @@ spec:
     matchExpressions:
       - key: app.kubernetes.io/name
         operator: In
-        values: [jellyfin, jellyseer, recyclarr]
+        values: [jellyfin, jellyseer, recyclarr, bazarr, tdarr]
   egress:
     - toCIDR:
         - 192.168.20.5/32
@@ -164,6 +168,24 @@ spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: recyclarr
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: downloads
+            k8s:app.kubernetes.io/name: radarr
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: downloads
+            k8s:app.kubernetes.io/name: sonarr
+---
+# Bazarr -> Sonarr/Radarr APIs in the downloads namespace.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: bazarr-egress
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: bazarr
   egress:
     - toEndpoints:
         - matchLabels:
