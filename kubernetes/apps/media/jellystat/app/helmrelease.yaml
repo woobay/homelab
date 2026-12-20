@@ -62,7 +62,7 @@ spec:
             - name: data
               accessMode: ReadWriteOnce
               size: 5Gi
-              storageClass: longhorn-retain
+              storageClass: longhorn
               globalMounts:
                 - path: /var/lib/postgresql/data
     service:
