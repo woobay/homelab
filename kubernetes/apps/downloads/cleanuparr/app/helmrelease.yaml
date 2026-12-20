@@ -21,7 +21,7 @@ spec:
       app:
         annotations:
           reloader.stakater.com/auto: "true"
-        replicas: 0
+        replicas: 1
         containers:
           app:
             image:
@@ -40,7 +40,7 @@ spec:
             probes:
               liveness:
                 enabled: true
-                type: HTTP
+                custom: true
                 spec:
                   httpGet:
                     path: /health
@@ -51,7 +51,7 @@ spec:
                   failureThreshold: 3
               readiness:
                 enabled: true
-                type: HTTP
+                custom: true
                 spec:
                   httpGet:
                     path: /health/ready
