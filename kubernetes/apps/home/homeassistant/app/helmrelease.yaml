@@ -15,6 +15,26 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         strategy: Recreate
+        initContainers:
+          hacasa:
+            image:
+              repository: curlimages/curl
+              tag: 8.24.0
+            command:
+              - sh
+              - -c
+              - |
+                set -e
+                mkdir -p /config/www/hacasa-nova
+                curl -fsSL --retry 3 -o /config/www/hacasa-nova/hacasa-nova.js https://github.com/damianeickhoff/HaCasa/releases/download/v3.2.0/hacasa-nova.js
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 64Mi
+            securityContext:
+              allowPrivilegeEscalation: false
         containers:
           app:
             image:
@@ -83,6 +103,15 @@ spec:
           - path: /config/ui-lovelace.yaml
             subPath: ui-lovelace.yaml
             readOnly: true
+      hacasa:
+        type: emptyDir
+        advancedMounts:
+          homeassistant:
+            hacasa:
+              - path: /config/www/hacasa-nova
+            app:
+              - path: /config/www/hacasa-nova
+                readOnly: true
       themes:
         type: configMap
         name: "{{ .Release.Name }}-configmap"
