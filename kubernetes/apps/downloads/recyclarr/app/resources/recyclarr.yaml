@@ -11,17 +11,26 @@ sonarr:
         trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
         reset_unmatched_scores:
           enabled: true
+      - name: French MULTi.VO (1080p)
+        trash_id: 4c48f506c1116a3a57ae33f12346bd15 # [French MULTi.VO] HD Bluray + WEB (1080p)
+        reset_unmatched_scores:
+          enabled: true
     custom_format_groups:
       add:
         - trash_id: 158188097a58d7687dee647e04af0da3 # [Optional] Golden Rule HD
         - trash_id: 74aff4168620ed49dcc67e92b2c2a5b4 # [Optional] Language Profiles
         - trash_id: 85fae4a2294965b75710ef2989c850eb # [Streaming Services] HD/UHD boost
         - trash_id: 59c3af66780d08332fdc64e68297098f # [Unwanted] Unwanted Formats
+        - trash_id: a23c8675c79118544fd74153394fa589 # [Unwanted] Unwanted Formats French
+          assign_scores_to:
+            - name: French MULTi.VO (1080p)
     custom_formats:
       - trash_ids:
           - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
         assign_scores_to:
           - name: WEB-1080p
+            score: -5000  # Prefer H.264 but not completely block x265
+          - name: French MULTi.VO (1080p)
             score: -5000  # Prefer H.264 but not completely block x265
       - trash_ids:
           - 32b367365729d530ca1c124a0b180c64 # Bad Dual Groups
@@ -44,14 +53,26 @@ radarr:
         trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
         reset_unmatched_scores:
           enabled: true
+      - name: French MULTi.VO (2160p)
+        trash_id: 92ead7022d13a7858d54e328e6a2f8f9 # [French MULTi.VO] UHD Bluray + WEB
+        reset_unmatched_scores:
+          enabled: true
     custom_format_groups:
       add:
         - trash_id: 15b1cf0b6f1a1493856a4355907affee # [Unwanted] Unwanted Formats SQP
+        - trash_id: ff204bbcecdd487d1cefcefdbf0c278d # [Optional] Golden Rule UHD
+          assign_scores_to:
+            - name: French MULTi.VO (2160p)
+        - trash_id: 59f7ab9ff64d0026b011b985b1cc8670 # [Unwanted] Unwanted Formats French
+          assign_scores_to:
+            - name: French MULTi.VO (2160p)
     custom_formats:
       - trash_ids:
           - 839bea857ed2c0a8e084f3cbdbd65ecb # x265 (no HDR/DV)
         assign_scores_to:
           - name: SQP-1 (2160p)
+            score: 0  # Neutral - allow x265 4K
+          - name: French MULTi.VO (2160p)
             score: 0  # Neutral - allow x265 4K
 
       - trash_ids:
